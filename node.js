@@ -51,3 +51,29 @@ app.post('/insertInfo',(req,res,next)=>{
         }
     })
 })
+
+app.get('/grabInfo',(req,res,next)=>{
+    let strEmail = req.query.email
+    console.log(strEmail)
+    conTrees.connect(err => {
+        if(err){
+            console.error("Connection did not work because", err)
+        } else {
+            console.log('Success')
+            let strQuery = "SELECT password FROM userInfo WHERE Email = ?"
+            conTrees.query(strQuery,[strEmail], (err, results, fields) => {
+                if(err){
+                    console.error('Error again',err)
+                    res.status(404).json(
+                        err
+                    )
+                } else {
+                    console.log(results)
+                    res.status(200).json(
+                        results
+                    )
+                }
+            })
+        }
+    })
+})
