@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Password Manager</title>
+<link rel="stylesheet" type="text/css" href="passwordmanager.css">
+</head>
+<body>
+<h1>Password Manager</h1>
+<h3>Add a password to remember.</h3>
+<input id="Website" name="Website" value="Website">
+<input id="Password" name="Password" value="Password">
+<div>
+<input type="button" onclick="newSubmit()" value="Submit">
+</div>
+</form>
+<article>
+<div id="test">
+<section class="column" id="left">
+<h2>Websites and Passwords</h2>
+<h3>Passwords</h3>
+
+<label for="Password1">Website Name, Password</label><br>
+</section>
+</div>
+
+</article>
+<script src="passwordmanager.js"></script>
+</body>
+</html>
+
